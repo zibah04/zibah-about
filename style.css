@@ -209,3 +209,64 @@ img { max-width: 100%; display: block; }
   html { scroll-behavior: auto; }
   .button, .project-card { transition: none; }
 }
+
+
+/* Editorial portrait refresh — monochrome, restrained and closer to the reference. */
+.hero {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 5.2vw, 7rem);
+  align-items: center;
+}
+.hero h1 { max-width: 620px; }
+.portrait { position: relative; padding: 1.2rem 1.1rem 1.8rem 0; }
+.portrait-canvas {
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+  background:
+    radial-gradient(ellipse at 35% 25%, #f8f7f4 0, #d8d6d1 52%, #aaa9a5 100%);
+  border: 0;
+  box-shadow: 0 22px 60px #171b1d24;
+  transform: rotate(-2.2deg);
+  overflow: hidden;
+}
+.portrait-canvas::before {
+  inset: 13px;
+  border: 1px solid #ffffff75;
+}
+.portrait-canvas::after {
+  height: 34%;
+  background: linear-gradient(to top, #10111265, transparent);
+}
+.portrait-canvas img {
+  object-fit: cover;
+  object-position: center 34%;
+  transform: scale(1.07);
+  filter: grayscale(1) contrast(1.13) brightness(.94);
+}
+.portrait-index {
+  left: 30px;
+  top: 30px;
+  color: #282827;
+  text-shadow: 0 1px 8px #ffffffb0;
+}
+.portrait-index span { color: #68645f; }
+.portrait-monogram {
+  bottom: 27px;
+  right: 35px;
+  font-size: 4.2rem;
+  color: #fff;
+}
+.portrait figcaption {
+  margin-top: 1.05rem;
+  color: #484a49;
+  letter-spacing: .11em;
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; }
+  .portrait { max-width: 520px; padding-right: .6rem; }
+}
+@media (max-width: 640px) {
+  .portrait { max-width: 410px; padding: .5rem .35rem 1rem 0; }
+  .portrait-canvas { aspect-ratio: 4 / 4.8; }
+  .portrait-index { left: 22px; top: 23px; }
+}
